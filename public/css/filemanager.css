@@ -1,0 +1,316 @@
+.content-header h1, .content-header h2 {
+    margin: 0px 10px;
+    display: inline-block;
+    font-size: 21px;
+    height: 23px;
+}
+.content-header {
+    margin: 20px 0px;
+    padding: 15px;
+    background-color: #fff;
+}
+.modal-content .content-header {
+    margin: 0px 0px;
+    padding: 5px 0px;
+    background-color: #fff;
+}
+.search_form {
+    padding: 0px;
+    border: 1px solid #f4f4f4;
+    overflow: hidden;
+    vertical-align: middle;
+}
+.search_form input {
+    width: calc(100% - 60px);
+    padding: 0px 10px;
+    border: 0px none;
+    font-size: 15px;
+	line-height: 31px;
+}
+.search_form button {
+    float: right;
+    background-color: rgba(0,0,0,0.1);
+    height: 31px;
+    width: 40px;
+    border: 0px none;
+    padding: 0px;
+}
+#file-manager-content .flex > div:nth-child(2){
+	padding: 0px 20px;
+}
+#file-manager-content .box-header{
+	padding: 10px 0px;
+	border-bottom: 0px none;
+}
+.icon-filter{
+	display: block;
+	width: 30px;
+	height: 30px;
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: contain;
+}
+.btn-open-file{
+	padding: 2px 6px;
+}
+.icono-folder{
+	background-image: url(icons/icon-folder.png);
+}
+.icono-video{
+	background-image: url(icons/icon-video.png);
+}
+.icono-audio{
+	background-image: url(icons/icon-audio.png);
+}
+.icono-file{
+	background-image: url(icons/icon-file.png);
+}
+.icono-image{
+	background-image: url(icons/icon-image.png);
+}
+.icono-zip{
+	background-image: url(icons/icon-zip.png);
+}
+.icono-adobe-acrobat{
+	background-image: url(icons/icon-adobe-acrobat.png);
+}
+.icono-microsoft-word{
+	background-image: url(icons/icon-microsoft-word.png);
+}
+.icono-microsoft-excel{
+	background-image: url(icons/icon-microsoft-excel.png);
+}
+.icono-microsoft-powerpoint{
+	background-image: url(icons/icon-microsoft-powerpoint.png);
+}
+.icon-filter.icono-file{
+	width: 28px;
+	height: 28px;
+}
+.quick-filters a{
+	display: inline-block;
+	background-color: #fff;
+	padding: 7px;
+	border-radius: 2px;
+	margin-right: 10px;
+}
+.quick-filters a.active{
+	box-shadow: 0px 0px 15px -4px rgba(0,0,0,0.35);
+}
+.quick-filters a.off .icon-filter{
+	filter: grayscale(100%);
+	opacity: 0.6;
+}
+.files-list .row{
+	background-color: #fff;
+	border-radius: 3px;
+	padding: 7px 0px;
+	margin: 0px 0px 10px;
+	display: flex;
+	justify-content: space-evenly;
+	align-items: center;
+}
+.files-list .row:hover{
+	box-shadow: 0 0 15px -3px rgba(0,0,0,0.35);
+}
+.files-list .row.active{
+	box-shadow: 0 0 15px -2px rgba(0,0,0,0.45);
+	border: 1px solid #931A7F;
+}
+.files-list .row .icon-filter{
+	display: inline-block;
+	width: 18px;
+	height: 18px;
+	vertical-align: bottom;
+}
+.files-list .row > div{
+	padding: 3px 10px;
+}
+.files-list .row > div:nth-child(2){
+	flex-grow: 1;
+}
+.files-list .btn-circle{
+	padding: 3px;
+    color: #000;
+    font-size: 26px;
+}
+.toogle-button{
+	color: rgba(0,0,0,0.35);
+	padding: 7px;
+	font-size: 13px;
+}
+.toogle-button:hover{
+	color: #931A7F;
+}
+.toogle-button:active, .toogle-button.active{
+	color: #931A7F;
+	background-color: #f4f4f4;
+	border-radius: 2px;
+}
+.list-dirs{
+	list-style: none;
+	margin: 0px;
+	padding: 0px;
+}
+.list-dirs li a{
+	display: block;
+	padding: 7px;
+	background-color: #f4f4f4;
+	border-radius: 2px;
+	margin-bottom: 10px;
+	font-weight: bold;
+}
+.list-dirs li a.active{
+	background-color: #fff;
+	box-shadow: 0px 0px 6px -1px rgba(0,0,0,0.4);
+	border: 1px solid #931A7F;
+}
+.list-dirs .icon-filter{
+	display: inline-block;
+	width: 22px;
+	height: 22px;
+	margin-right: 10px;
+	vertical-align: middle;
+}
+#dir-breadcrumbs{
+	font-size: 15px;
+	background-color: #000;
+	padding: 10px;
+	border-radius: 3px;
+	color: rgba(255,255,255,0.55);
+}
+#dir-breadcrumbs a{
+	color: #fff;
+}
+.modal-content #dir-breadcrumbs {
+    font-size: 12px;
+    padding: 5px;
+}
+.modal-content #dir-breadcrumbs .material-icons-outlined{
+	font-size: 15px;
+}
+.modal-content .dfs-tabs {
+    margin: 10px 0 10px;
+    padding: 3px 5px;
+    font-size: 0.9rem;
+}
+.modal-content .dfs-tabs li{
+	padding: 3px;
+}
+.modal-content .files-list .row {
+	border: 1px solid #f4f4f4;
+    padding: 0px;
+    margin: 0px 0px 5px;
+}
+.modal-content .files-list .row > div {
+    padding: 1px 5px;
+}
+.modal-content .files-list .row a{
+	padding: 7px;
+	display: inline-block;
+}
+.modal-content #list-rows{
+	font-size: 0.8rem;
+}
+.modal-content .quick-filters a {
+    margin-right: 2px;
+}
+.modal-content #ajax-pagination{
+	display: flex;
+}
+.modal-content #ajax-pagination > *{
+	margin: 0px 5px;
+}
+.modal-content #ajax-pagination nav{
+	padding: 10px 15px 0;
+	position: relative;
+}
+.button-add-folder .mdi{
+    display: inline-block;
+    margin-top: -5px;
+}
+.dpz-files{
+	border-radius: 3px;
+	background-color: aliceblue;
+	padding: 30px 20px;
+	cursor: pointer;
+	text-align: center;
+}
+.dpz-files .dz-file-preview{
+	margin-top: 15px;
+}
+.dpz-files .dz-image, .dpz-files .dz-error-message, .dpz-files .dz-success-mark, .dpz-files .dz-error-mark{
+	display: none;
+}
+.dpz-files .dz-details{
+	font-size: 13px;
+	text-align: left;
+}
+.dpz-files 	.dz-details > div{
+	display: inline-block;
+}
+.dz-filename{
+	width: 100%;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.dz-filename span{
+	
+}
+.dpz-files .dz-preview.dz-processing .dz-progress {
+    opacity: 1;
+    transition: all 0.2s linear;
+}
+.dpz-files .dz-preview.dz-complete .dz-progress {
+    /*
+	opacity: 0;
+    transition: opacity 0.4s ease-in;
+	*/
+}
+.dpz-files .dz-preview:not(.dz-processing) .dz-progress {
+    animation: pulse 6s ease infinite;
+}
+.dpz-files .dz-preview .dz-progress {
+    opacity: 1;
+    z-index: 1000;
+    pointer-events: none;
+    height: 3px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.3);
+    overflow: hidden;
+	position: relative;
+}
+.dpz-files .dz-preview .dz-progress .dz-upload {
+    background: #ccc;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    transition: width 300ms ease-in-out;
+}
+.preview-file{
+	display: block;
+	background-color: #fff;
+	border-radius: 3px;
+	overflow: hidden;
+	text-align: center;
+	box-shadow: 0 0 3px rgba(0,0,0,0.1);
+}
+.preview-file .icon-filter{
+	margin: 30px auto;
+	width: 93px;
+	height: 93px;
+}
+.preview-file img{
+	margin: 25px;
+	max-height: 150px;
+	max-width: calc(100% - 50px);
+}
+#side-right-content .file-name{
+	word-wrap: break-word;
+}
+#ajax-pagination nav{
+	width: auto;
+}

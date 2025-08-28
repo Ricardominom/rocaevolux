@@ -1,0 +1,129 @@
+@extends('layouts.app')
+@section('content')
+
+<div class="container">
+		<div>
+			<h1 class='page-title'> {{ $pageTitle }} <small>{{ $row->module_title }}</small></h1>
+			<ol class="breadcrumb">
+				<li><a href="{{ url('dashboard') }}"> Dashboard</a></li>
+				<li><a href="{{ url('dfsoft/module') }}"> Módulos</a></li>
+				<li class="active">Master detail </li>
+				 <li class="active">{{ $row->module_title }}</li>
+			</ol>
+		</div>
+
+	<div class="content">
+		@if(Session::has('message')) {{ Session::get('message') }} @endif
+		@if(!empty($errors->all()))
+		<ul>
+			@foreach($errors->all() as $error)
+			<li>{{ $error }}</li>@endforeach
+		</ul>
+		@endif
+		@include('dfsoft.module.tab',array('active'=>'sub','type'=> $type))
+
+		<div class="dfs-card dfs-clear">
+			<h4 class='dfs-mt-0'> &rsaquo; {{ $row->module_title }} <small> Master detail:  Configuración </small></h4>
+			{!! Form::open(array('url'=>'dfsoft/module/savesub/'.$module_name, 'class'=>'form-horizontal  ' ,'id'=>'fSub')) !!}
+				<input type='hidden' name='master' value='{{ $row->module_name }}' /> 
+				<input type='hidden' name='module_id' value='{{ $row->module_id }}' />
+
+				<div class="form-g">
+					<label for="title"> Titulo <code>*</code></label>
+					<div class="field">
+						{!! Form::text('title', null, array('id' => 'title', 'class'=>'form-control input-sm', 'placeholder'=>'' ,'required'=>'true')) !!} 
+						<i> Importante!, <small>No usar espacios en blanco</small></i>
+					</div>
+				</div>
+
+				<div class="form-g">
+					<label for="master_key">Master Key <code>*</code></label>
+					<div class="field">
+						<select name="master_key" id="master_key" required="true"> 
+							@foreach($fields as $field)
+							<option value="{{ $field['field'] }}" >{{ $field['field'] }}</option> @endforeach
+						</select>
+					</div> 
+				</div>  
+
+				<div class="form-g">
+					<label for="module"> Module Target </label>
+					<div class="field">
+						<select name="module" id="module" required="true">
+							<option value="">-- Selecciona un Modulo --</option> 
+							@foreach($modules as $module)
+							<option value="<?php echo $module['module_name'];?>"  ><?php echo $module['module_title'];?></option> @endforeach
+						</select>
+					</div> 
+				</div>  
+
+				<div class="form-g">
+					<label for="table">DB Tabla / Colección <code>*</code></label>
+					<div class="field">
+						<select name="table" id="table" required="true">
+						</select>
+					</div>
+				</div>
+
+				<div class="form-g">
+					<label for="key">Detail Key <code>*</code></label>
+					<div class="field">
+						<select name="key" id="key" required="true">
+						</select>
+					</div>
+				</div>
+
+				<div class="action-buttons">
+					<div class="field">
+						<button name="submit" type="submit" class="btn btn-primary"> Guardar </button>
+					</div>
+				</div>
+	
+			{!! Form::close() !!}
+
+
+			<div class="card-content">
+
+				<table>
+					<thead>
+						<tr>
+							<th >Title</th>
+							<th >Master Key</th>
+							<th >Module Class</th>
+							<th>Database Table</th>
+							<th>Relation Key</th>
+							<th>Action</th>
+						</tr>
+					</thead>
+					<tbody>
+						@foreach($subs as $rows)
+						<tr>
+							<td>{{ $rows['title'] }}</td>
+							<td>{{ $rows['master_key'] }}</td>
+							<td>{{ $rows['module'] }}</td>
+							<td>{{ $rows['table'] }}</td>
+							<td>{{ $rows['key'] }}</td>
+							<td><a  href="#borrar" onclick="DfsoftConfirmDelete('{{ URL::to('dfsoft/module/removesub?id='.$row->module_id.'&mod='.$rows['module']) }}');" ><span class="material-icons-outlined">delete</span></a></td>
+						</tr>
+						@endforeach
+					</tbody>
+				</table>
+			</div>
+		</div>
+
+	</div>
+</div>
+@stop
+@section('posjs')
+ <script>
+$(function(){
+	/*
+	$("#table").jCombo("{{ url('dfsoft/module/combotable') }}",
+	{ }); 
+	$("#key").jCombo("{{ url('dfsoft/module/combotablefield') }}?module=",
+	{ parent  :  "#module"}); 
+	*/
+	<?php echo App\Library\DfsoftHelpers::sjForm('fSub'); ?>
+});
+</script>
+@endsection

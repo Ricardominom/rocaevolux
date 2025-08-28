@@ -1,0 +1,13 @@
+{
+	"name"		:"Template Default",
+	"folder"	:"default",
+	"author"	:"Iván Gil Idueta",
+	"template"	:{
+        
+        "Default Page"		: "page",
+        "Homepage"			: "homepage",
+        "Full Page"			: "fullpage",
+        "No Header Page"	: "noheaderpage",
+        "Backend Template"	: "backend"
+    }
+}

@@ -1,0 +1,88 @@
+nav{
+	background-color: var(--bg-white);
+	color: var(--text-color-blue);
+	padding: 10px 0;
+	height: 25px;
+	width: 270px;
+	min-width: 270px;
+	z-index: 100;
+	position: relative;
+	overflow: hidden;
+}
+nav.on{
+	height: calc(100vh - 20px);
+}
+#app-menu{
+    box-shadow: 0px 0px 10px -6px var(--shadow-color);
+	transition: height 350ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.dfs-flex nav{
+	margin: 0px;
+}
+nav ul, nav li{
+	list-style: none;
+	margin: 0px;
+	padding: 0px;
+}
+nav li a>*{
+	vertical-align: middle;
+}
+nav .material-icons-outlined{
+	font-size: 20px;
+	margin: 0px 6px 0 0;
+}
+nav>ul{
+	max-height: calc(100vh - 126px);
+	overflow-y: auto;
+	margin-top: 10px;
+}
+nav ul>li{
+	color: var(--highlight-color);
+}
+nav>ul>li>a{
+	color: var(--highlight-color) !important;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+}
+nav>ul>li{
+	border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+nav ul>li>ul>li>a{
+	color: var(--text-color-blue) !important;
+	font-size: 0.8rem;
+	font-weight: 300;
+}
+nav ul>li>ul>li>a:hover, nav ul>li>ul>li>a.active{
+	background-color: var(--btn-alternate-bg-color) !important;
+	color: var(--text-color-blue) !important;
+	text-shadow: none !important;
+}
+nav li a{
+	display: block;
+	padding: 10px 20px;
+	text-decoration: none;
+}
+nav>ul>li>ul{
+	display: none;
+}
+nav>ul>li.on>ul{
+	display: block;
+}
+nav .menu-tools{
+	padding: 0px;
+	position: absolute;
+	right: 0px;
+	top: 24px;
+}
+nav .menu-tools a {
+	padding: 10px;
+}
+.menu-tools .material-icons-outlined{
+	font-size: 1rem;
+}
+nav .menu-tools a, nav .menu-tools a:visited{
+	color: var(--text-color-blue);
+}
+.off{
+	display: none;
+}

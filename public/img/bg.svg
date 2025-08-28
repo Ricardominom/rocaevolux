@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 16.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 1024 768" enable-background="new 0 0 1280 768" xml:space="preserve">
+<defs>
+    <filter id="f1" x="0" y="0">
+		<feGaussianBlur in="SourceGraphic" stdDeviation="10" />
+    </filter>
+</defs>
+<g id="Layer_1">
+	<path opacity="0.03" fill="#6cc6f7" filter="url(#f1)" stroke-miterlimit="10" d="M-0.5,768.5V344c0,0,93.601-74.618,177.871-74.618
+		s199.214,39.833,252.809,33.708C626.81,280.618,675.998,0.281,877.121,0S1023.5,0,1023.5,0v768.5H-0.5z"/>
+</g>
+<g id="Layer_1_copy">
+	<path opacity="0.05" fill="#674aef" filter="url(#f1)" d="M-0.5,769L0,574.831c0,0,95.111-81.121,177.607-72.122c83.773,9.139,200.99-12.061,253.487-31.273
+		c185.854-68.019,186.691-155.709,367.231-231.307C983.843,162.448,1023,175,1023,175v594H-0.5z"/>
+</g>
+<g id="Layer_1_copy_2">
+	<path opacity="0.05" fill="#f6f6f6" filter="url(#f1)" stroke-miterlimit="10" d="M-1,768.5h1024.5V493.585c0,0,0.5-101.994-146.441-83.585
+		c-191.756,24.023-259.521,239.701-447.004,303.09c-69.457,23.483-160.678,44.482-244.948,44.482L-1,768.5z"/>
+</g>
+</svg>

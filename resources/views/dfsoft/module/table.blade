@@ -1,0 +1,205 @@
+@extends('layouts.app')
+@section('content')
+
+<div class="container">
+    <div>
+		<h1 class='page-title'> {{ $pageTitle }} <small>{{ $row->module_title }}</small></h1>
+		<ol class="breadcrumb">
+			<li><a href="{{ url('dashboard') }}"> Dashboard</a></li>
+			<li><a href="{{ url('dfsoft/module') }}"> Módulos</a></li>
+			<li class="active">Vista de lista </li>
+			<li class="active">{{ $row->module_title }}</li>
+		</ol>
+	</div>
+
+	<div class="content">
+
+		@if(\Session::has('message')) {{ \Session::get('message') }} @endif
+		@include('dfsoft.module.tab',array('active'=>'table','type'=>$type))
+
+		<div class="dfs-card dfs-clear">
+ 			{!! Form::open(array('url'=>'dfsoft/module/savetable/'.$module_name, 'class'=>'form-horizontal','id'=>'fTable')) !!}
+				<h4 class='dfs-mt-0'> &rsaquo; {{ $row->module_title }} <small>: Editor de la Lista ( Configuración ) </small></h4>
+				<div id="form-g">
+					<label for='new_field_name'>Agregar Campo: </label>
+					<div class='field'>
+						<input type="text" name="new_field_name" id="new_field_name" class="form-control input-sm" style="display: inline-block;" placeholder="Nombre campo"/>
+					</div><br>
+				</div>
+				<div class="card-content">
+					<table id="table">
+						<thead>
+							<tr>
+								<th>No</th>
+								<th>Campo</th>
+								<th>Restring</th>
+								<th>Titulo</th>
+								<th><span class="material-icons-outlined">visibility</span></th>
+								<th><span class="material-icons-outlined">fact_check</span></th>
+								<th><span class="material-icons-outlined">sort_by_alpha</span></th>
+								<th><span class="material-icons-outlined">play_for_work</span></th>
+								<th>Alinear</th>				
+								<th>Formato</th>
+							</tr>
+						</thead> 
+						<tbody>	
+						<?php usort($tables, "SiteHelpers::_sort"); ?>
+						<?php $num=0; foreach($tables as $rows){
+							$id = ++$num;
+						?>
+							<tr id='r_{{ $rows['field'] }}'>
+								<td class="index">{{ $id }}</td>
+								<td><strong>{{ $rows['field'] }}</strong>
+									<input type="hidden" name="field[{{ $id }}]" id="field" value="{{ $rows['alias'] }}" /></td>
+								<td>
+									<?php
+										$limited_to = (isset($rows['limited']) ? $rows['limited'] : '');
+									?>
+									<input type="text"width="40" name="limited[{{ $id }}]" class="limited" value="{{ $limited_to }}" style=" width: 30px" />
+								</td>
+								<td>
+									<input name="label[{{ $id }}]" type="text" id="label" value="{{ $rows['label'] }}" />
+								</td>
+								<td>
+									<input name="view[{{ $id }}]" type="checkbox" id="view" value="1" @if($rows['view'] == 1) checked="checked"@endif />
+								</td>
+								<td>
+									<input name="detail[{{ $id }}]" type="checkbox" id="detail" value="1" @if($rows['detail'] == 1) checked="checked" @endif />
+								</td>
+								<td>
+									<input name="sortable[{{ $id }}]" type="checkbox" id="sortable" value="1" @if($rows['sortable'] == 1) checked="checked" @endif />
+								</td>
+								<td>
+									<input name="download[{{ $id }}]" type="checkbox" id="download" value="1" @if($rows['download'] == 1) checked="checked" @endif />
+								</td>
+								<td>
+									@php $aligns = array('left','center','right'); @endphp
+									<select name="align[{{ $id }}]">
+										@foreach($aligns as $al)
+										<option value="{{ $al }}" @if(isset($rows['align']) && $rows['align'] == $al) selected @endif >{!! ucwords($al) !!}</option>@endforeach
+									</select>
+								</td>
+								<td>
+									<select name="format_as[{{ $id }}]" style="width:100px;">
+										<option value=''> No </option>
+										@foreach($formats as $key=>$val)
+										<option value="{{ $key }}" @if(isset($rows['format_as']) && $rows['format_as'] ==$key) selected @endif > {{ $val }} </option>@endforeach
+									</select>
+									<input type="text" name="format_value[{{ $id }}]" value="{{ $rows['format_value'] ?? ''}}" style="width:150px !important; display:inline;" />
+
+									<input type="hidden" name="frozen[{{ $id }}]" value="{{ $rows['frozen'] }}" />
+									<input type="hidden" name="search[{{ $id }}]" value="{{ $rows['search'] }}" />
+									<input type="hidden" name="hidden[{{ $id }}]" value="{{ $rows['hidden'] ?? '' }}" />
+									<input type="hidden" name="alias[{{ $id }}]" value="{{ $rows['alias'] }}" />
+									<input type="hidden" name="field[{{ $id }}]" value="{{ $rows['field'] }}" />
+									<input type="hidden" name="sortlist[{{ $id }}]" class="reorder" value="{{ $rows['sortlist'] }}" />
+						
+									<input type="hidden" name="conn_valid[{{ $id }}]" value="{{ $rows['conn']['valid'] ?? '' }}" />
+									<input type="hidden" name="conn_db[{{ $id }}]" value="{{ $rows['conn']['db'] ?? '' }}" />	
+									<input type="hidden" name="conn_key[{{ $id }}]" value="{{ $rows['conn']['key'] ?? '' }}" />
+									<input type="hidden" name="conn_display[{{ $id }}]" value="{{ $rows['conn']['display'] ?? '' }}" />
+									
+									<a href="/dfsoft/module/table/{{$module_name}}/delete?fn={{$rows['field']}}" class="btn-delete-field float-right"><span class="material-icons-outlined">delete</span></a>
+								</td>
+			  				</tr>
+			  			<?php } ?>
+			  			</tbody>
+					</table>
+				</div>
+				<br>
+				<code>
+					<b> Nota:</b> | <span class="material-icons-outlined">visibility</span> = Visible | <span class="material-icons-outlined">fact_check</span> = Ver en Detalle | <span class="material-icons-outlined">sort_by_alpha</span> = Ordenar | <span class="material-icons-outlined">play_for_work</span> = Descargar / Excel
+					<p> <strong>Tips!</strong> Arrastre los registros para ordenar las columnas en la lista </p>
+				</code>
+				<button type="submit" class='dfs-fr'> Guardar Cambios </button>
+				<input type="hidden" name="module_id" value="{{ $row->module_id }}" />
+				<div class='dfs-clear'></div>
+
+			{!! Form::close() !!}
+		</div>
+	</div>
+</div>
+@stop
+@section('posjs')
+<script type='text/javascript' src='{{ asset('js/plugins/dfs-dragdrop/dfs-dragdrop-1.0.0.js') }}?_t={{ time() }}'></script>
+<link href="{{ asset('js/plugins/dfs-dragdrop/dfs-dragdrop-1.0.0.css') }}?_t={{ time() }}" rel="stylesheet" type="text/css">
+
+<script>
+	$(function(){
+
+		$("#new_field_name").keydown(function(event){
+			var keycode = (event.keyCode ? event.keyCode : event.which);
+			if(keycode == 13){
+				event.preventDefault();
+				createField();
+			}
+		})
+
+		$(".btn-delete-field").on("click", function(e){
+			e.preventDefault();
+			if(window.confirm('¿Estas seguro de borrar este campo?')){
+				$.ajax({
+					url: $(this).attr("href"),
+					method: 'get',
+					headers: {
+						'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+					}
+				})
+				.done(function(r){
+					if(r.status == 'ok'){
+						notyMessage(r.message);
+						$("#new_field_name").val("");
+						setTimeout(function(e){ location.reload(); }, 2000);
+					}
+					else{
+						notyMessageError(r.message);
+					}
+				})
+				.fail(function(e){
+					notyMessageError(e.message);
+				});
+			}
+		})
+
+		$('#table tbody').dfsDragdrop({onComplete: reorderRows});
+	})
+
+function createField(){
+	let _field_name = $("#new_field_name").val();
+	if(_field_name.trim() != ''){
+		$.ajax({
+			url: '',
+			method: 'post',
+			data: {
+				field_name: _field_name
+			},
+			headers: {
+				'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+			}
+		})
+		.done(function(r){
+			if(r.status == 'ok'){
+				notyMessage(r.message);
+				$("#new_field_name").val("");
+				setTimeout(function(e){ location.reload(); }, 2000);
+			}
+			else{
+				notyMessageError(r.message);
+			}
+		})
+		.fail(function(e){
+			notyMessageError(e.message);
+		});
+	}
+}
+
+function reorderRows(){
+	$('tbody tr').each(function(_idx){
+		let _id = _idx + 1;
+		let _tr = $(this);
+		_tr.find('.index').text(_id);
+		_tr.find('.reorder').val(_id);
+	})
+}
+</script>
+@endsection

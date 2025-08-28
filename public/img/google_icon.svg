@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 16.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg version="1.1" id="Layer_1" xmlns:sketch="http://www.bohemiancoding.com/sketch/ns"
+	 xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="36px" height="36px"
+	 viewBox="0 0 36 36" enable-background="new 0 0 36 36" xml:space="preserve">
+<g id="logo_googleg_48dp" transform="translate(15.000000, 15.000000)" sketch:type="MSLayerGroup">
+	<path id="Shape" sketch:type="MSShapeGroup" fill="#4285F4" d="M18.432,3.366c0-1.141-0.104-2.236-0.293-3.29H3v6.218h8.651
+		c-0.373,2.009-1.506,3.713-3.207,4.853v4.032h5.195C16.678,12.383,18.432,8.261,18.432,3.366L18.432,3.366z"/>
+	<path id="Shape_1_" sketch:type="MSShapeGroup" fill="#34A853" d="M3,19.074c4.338,0,7.977-1.438,10.639-3.895l-5.195-4.032
+		C7.004,12.112,5.162,12.68,3,12.68c-4.186,0-7.73-2.825-8.995-6.626h-5.37v4.165C-8.721,15.473-3.283,19.074,3,19.074L3,19.074z"/>
+	<path id="Shape_2_" sketch:type="MSShapeGroup" fill="#FBBC05" d="M-5.995,6.054C-6.316,5.089-6.5,4.061-6.5,3
+		s0.184-2.089,0.504-3.054v-4.165h-5.37C-12.454-2.048-13.075,0.406-13.075,3s0.621,5.047,1.709,7.219L-5.995,6.054L-5.995,6.054z"
+		/>
+	<path id="Shape_3_" sketch:type="MSShapeGroup" fill="#EA4335" d="M3-6.681c2.36,0,4.479,0.811,6.145,2.405l4.609-4.611
+		C10.971-11.482,7.332-13.074,3-13.074c-6.282,0-11.72,3.602-14.365,8.855l5.37,4.165C-4.73-3.854-1.187-6.681,3-6.681L3-6.681z"/>
+	<path id="Shape_4_" sketch:type="MSShapeGroup" fill="none" d="M-13.075-13.074h32.149v32.148h-32.149V-13.074z"/>
+</g>
+</svg>

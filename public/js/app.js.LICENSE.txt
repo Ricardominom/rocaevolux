@@ -1,0 +1,19 @@
+/*!
+ * pinia v2.2.0
+ * (c) 2024 Eduardo San Martin Morote
+ * @license MIT
+ */
+
+/*!
+ * vue-nestable v2.6.0
+ * (c) Ralph Huwiler <ralph@huwiler.rocks>
+ * Released under the MIT License.
+ */
+
+/*! #__NO_SIDE_EFFECTS__ */
+
+/**
+* @vue/shared v3.4.35
+* (c) 2018-present Yuxi (Evan) You and Vue contributors
+* @license MIT
+**/

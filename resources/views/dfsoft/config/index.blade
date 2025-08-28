@@ -1,0 +1,191 @@
+@extends('layouts.app')
+@section('content')
+<div class="container">
+    <div>
+        <!-- .page title -->
+		<h1 class="page-title">{{ $pageTitle }} </h1>
+        <!-- /.page title -->
+        <!-- .breadcrumb -->
+		<ol class="breadcrumb">
+			<li><a href="{{ url('dashboard') }}">Dashboard</a></li>
+			<li class="active">Configuración</li>
+		</ol>
+        <!-- /.breadcrumb -->
+    </div>
+
+    <div class="content">
+		@include('dfsoft.config.tab')
+
+		<div class="dfs-card">
+			{!! Form::open(array('url'=>'dfsoft/config/save/', 'class'=>'', 'files' => true)) !!}
+
+			<div class="dfs-flex">
+				<div class="c2">
+					<div class="form-g">
+						<label for="cnf_appname">{{ Lang::get('core.fr_appname') }} </label>
+						<div class="field">
+						<input name="cnf_appname" type="text" id="cnf_appname" required  value="{{ config('dfsoft.cnf_appname') }}" />  
+						</div> 
+					</div>
+			
+					<div class="form-g">
+						<label for="cnf_appdesc">{{ Lang::get('core.fr_appdesc') }} </label>
+						<div class="field">
+						<input name="cnf_appdesc" type="text" id="cnf_appdesc" value="{{ config('dfsoft.cnf_appdesc') }}" /> 
+						</div> 
+					</div>
+			
+					<div class="form-g">
+						<label for="cnf_comname">{{ Lang::get('core.fr_comname') }} </label>
+						<div class="field">
+						<input name="cnf_comname" type="text" id="cnf_comname" value="{{ config('dfsoft.cnf_comname') }}" />  
+						</div> 
+					</div>
+	
+					<div class="form-g">
+						<label for="cnf_email">{{ Lang::get('core.fr_emailsys') }} </label>
+						<div class="field">
+							<input name="cnf_email" type="text" id="cnf_email" value="{{ config('dfsoft.cnf_email') }}" /> 
+						</div>
+					</div>
+	
+					<div class="form-g">
+						<label> {{ Lang::get('core.fr_multilanguage') }} </label>
+						<div class="field">
+							<div class="">
+								<input name="cnf_multilang" type="checkbox" id="cnf_multilang" value="1" class="minimal-red" 
+								@if(config('dfsoft.cnf_multilang') ==1) checked @endif
+								/> <label for="cnf_multilang"> {{ Lang::get('core.fr_enable') }} </label>
+							</div>	
+						</div> 
+					</div>
+				
+					<div class="form-g">
+						<label for="cnf_lang">{{ Lang::get('core.fr_mainlanguage') }} </label>
+						<div class="field">
+	
+								<select class="select2" name="cnf_lang" id="cnf_lang">
+	
+								@foreach(SiteHelpers::langOption() as $lang)
+									<option value="{{  $lang['folder'] }}"
+									@if(config('dfsoft.cnf_lang') ==$lang['folder']) selected @endif
+									>{{  $lang['name'] }}</option>
+								@endforeach
+							</select>
+						</div> 
+					</div>
+	
+					<div class="form-g">
+						<label for="cnf_theme">{{ Lang::get('core.fr_fronttemplate') }}</label>
+						<div class="field">
+								
+								<select class="select2" name="cnf_theme" id="cnf_theme">
+	
+								@foreach(SiteHelpers::themeOption() as $t)
+									<option value="{{  $t['folder'] }}"
+									@if(config('dfsoft.cnf_theme') ==$t['folder']) selected @endif
+									>{{  $t['name'] }}</option>
+								@endforeach
+							</select>
+						</div> 
+					</div>
+	
+					<div class="form-g">
+						<label>¿Modo Desarrollador?</label>
+						<div class="field">
+							<div class="">
+								<input name="cnf_mode" type="checkbox" id="cnf_mode" value="1" class="minimal-red"
+								@if (config('dfsoft.cnf_mode') == 'production') checked @endif
+								/>  Production
+							</div>
+							<small> Si necesitas depurar, no selecciones esta opcion </small>	
+						</div> 
+					</div>
+	
+					<div class="form-g">
+						<label for="cnf_weburl"> Copyright &copy; </label>
+						<div class="field">
+							<input name="cnf_weburl" type="text" id="cnf_weburl" value="{{ config('dfsoft.cnf_weburl') }}" /> 
+						</div> 
+					</div>
+				</div>
+	
+				<div class="c2">
+	
+					<div class="form-g">
+						<label for="cnf_date"> {{ Lang::get('core.fr_dateformat') }} </label>
+						<div class="field">
+							<select class="select2" name="cnf_date" id="cnf_date">
+							<?php $dates = array(
+									'Y-m-d'=>' ( Y-m-d ) . Example : '.date('Y-m-d'),
+									'Y/m/d'=>' ( Y/m/d ) . Example : '.date('Y/m/d'),
+									'd-m-y'=>' ( D-M-Y ) . Example : '.date('d-m-y'),
+									'd/m/y'=>' ( D/M/Y ) . Example : '.date('d/m/y'),
+									'm-d-y'=>' ( m-d-Y ) . Example : '.date('m-d-Y'),
+									'm/d/y'=>' ( m/d/Y ) . Example : '.date('m/d/Y'),
+								);
+							foreach($dates as $key=>$val) {?>
+								<option value="{{  $key }}"
+								@if(config('dfsoft.cnf_date') ==$key) selected @endif
+								>{{  $val }}</option>
+	
+							<?php } ?>
+							</select>
+						</div> 
+					</div>
+	
+					<div class="form-g">
+						<label for="cnf_carbondate"> Formato fecha Carbon </label>
+						<div class="field">
+						<input name="cnf_carbondate" type="text" id="cnf_carbondate" value="{{ config('dfsoft.cnf_carbondate') ?? '' }}" /> 
+						</div> 
+					</div>
+	
+					<div class="form-g">
+						<label for="cnf_metakey">Metakey </label>
+						<div class="field">
+							<textarea name="cnf_metakey" id="cnf_metakey">{{ config('dfsoft.cnf_metakey') }}</textarea>
+						</div> 
+					</div> 
+	
+					<div class="form-g">
+						<label for="cnf_metadesc">Meta Description</label>
+						<div class="field">
+							<textarea name="cnf_metadesc" id="cnf_metadesc">{{ config('dfsoft.cnf_metadesc') }}</textarea>
+						</div> 
+					</div>  
+	
+					<div class="form-g">
+						<label >{{ Lang::get('core.fr_backendlogo') }}</label>
+						<div class="field">
+							<input type="file" name="logo">
+							<p> <i>Por favor usar dimensiones 155px * 30px </i> </p>
+							<div style="padding:5px; border:solid 1px #ddd; background:rgba(0,0,0,0.1); width:auto; margin-right:20px;">
+								@if(file_exists(public_path().'/assets/plugins/images/'.config('dfsoft.cnf_logo')) && config('dfsoft.cnf_logo') !='')
+								<img src="{{ asset('assets/plugins/images/'.config('dfsoft.cnf_logo'))}}" alt="{{ config('dfsoft.cnf_appname') }}" style="max-height:50px;" />
+								@else
+								<img src="{{ asset('assets/plugins/images/logo.png')}}" alt="{{ config('dfsoft.cnf_appname') }}" style="max-height:50px;" />
+								@endif	
+							</div>				
+						</div> 
+					</div>
+	
+					<div class="form-g">
+						<label for="cnf_direccion"> Footer </label>
+						<div class="field">
+							<textarea name="cnf_direccion" id="cnf_direccion" class="simpleeditor">{{ config('dfsoft.cnf_direccion') }}</textarea> 
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="action-buttons">
+				<div class="field">
+					<button class="btn btn-primary" type="submit">{{ Lang::get('core.sb_savechanges') }} </button>
+				</div> 
+			</div>
+			{!! Form::close() !!}
+		</div>
+            
+	</div>
+</div>
+@stop

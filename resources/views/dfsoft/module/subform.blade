@@ -1,0 +1,106 @@
+@extends('layouts.app')
+@section('content')
+
+<div class="container">
+	<div>
+		<h1 class='page-title'> {{ $pageTitle }} <small>{{ $row->module_title }}</small></h1>
+		<ol class="breadcrumb">
+			<li><a href="{{ url('dashboard') }}"> Dashboard</a></li>
+			<li><a href="{{ url('dfsoft/module') }}"> Módulos</a></li>
+			<li class="active">Sub forma</li>
+			<li class="active">{{ $row->module_title }}</li>
+		</ol>
+	</div>
+
+	<div class="content">
+		@if(Session::has('message')) {{ Session::get('message') }} @endif
+
+		@if(!empty($errors->all()))
+		<ul>
+			@foreach($errors->all() as $error)
+			<li>{{ $error }}</li>@endforeach
+		</ul>@endif
+		@include('dfsoft.module.tab',array('active'=>'subform'))
+
+		<ul class="dfs-tabs dfs-fl dfs-ml-10">
+			<li><a href="{{ URL::to('dfsoft/module/form/'.$module_name)}}">Configuración Forma </a></li>
+			<li class="active" ><a href="{{ URL::to('dfsoft/module/subform/'.$module_name)}}">Sub Forma </a></li>
+			<li><a href="{{ URL::to('dfsoft/module/formdesign/'.$module_name)}}">Distribución de la Forma</a></li>
+		</ul>
+
+		<div class="dfs-card dfs-clear">
+			<h4 class='dfs-mt-0'> &rsaquo; {{ $row->module_title }} <small>: Sub forma ( Configuración ) </small> </h4>
+  
+			{!! Form::open(array('url'=>'dfsoft/module/savesubform/'.$module_name, 'class'=>'form-horizontal  ','id'=>'fSubf')) !!}
+
+				<input type='hidden' name='master' value='{{ $row->module_name }}' />
+				<input type='hidden' name='module_id' value='{{ $row->module_id }}' />
+
+				<div class="form-g">
+					<label for="title"> Titulo <code>*</code></label>
+					<div class="field">
+						{!! Form::text('title', $subform['title'] ?? '', array('id' => 'title', 'class'=>'form-control input-sm', 'placeholder'=>'' ,'required'=>'true')) !!} 
+					</div> 
+				</div>   
+
+				<div class="form-g">
+		  			<label for="master_key">Master Form Key <code>*</code></label>
+					<div class="field">
+						<select name="master_key" id="master_key" required="true"> 
+							@foreach($fields as $field)
+								<option value="<?php echo $field['field'];?>" <?php if(isset($subform['master_key']) && $subform['master_key'] == $field['field']) echo 'selected';?>><?php echo $field['field'];?></option>@endforeach
+						</select>
+					</div>
+				</div>
+
+				<div class="form-g">
+					<label for="ipt"> Take <b>FORM</b> from Module </label>
+					<div class="field">
+						<select name="module" id="module" required="true">
+							<option value="">-- Select Module --</option>
+								@foreach($modules as $module)
+								<option value="<?php echo $module['module_name'];?>" <?php if(isset($subform['module']) && $subform['module'] == $module['module_name']) echo 'selected';?> ><?php echo $module['module_title'];?></option>@endforeach
+						</select>
+					</div>
+				</div>
+
+				<div class="form-g">
+					<label for="table">Sub Form Database <code>*</code></label>
+					<div class="field">
+						<select name="table" id="table" required="true"></select>
+					</div>
+				</div>
+
+				<div class="form-g">
+					<label for="key">Sub Form Relation Key <code>*</code></label>
+					<div class="field">
+						<select name="key" id="key" required="true"></select>
+					</div>
+				</div>
+
+				<div class="action-buttons">
+					<div class="field">
+						<button name="submit" type="submit"> Guardar Sub forma </button>
+						@if(isset($subform['master_key']))
+						<a href="{{ url('dfsoft/module/subformremove/'.$module_name) }}" class="btn btn-danger"> Eliminar </a>
+						@endif
+					</div>
+				</div>
+			{!! Form::close() !!}
+		</div>
+	</div>
+</div>    
+@stop
+@section('posjs')
+<script>
+	$(function(){
+		/*
+		$("#table").jCombo("{{ url('dfsoft/module/combotable') }}",
+		{selected_value : "{{ (isset($subform['table']) ? $subform['table']: null ) }}" }); 
+		$("#key").jCombo("{{ url('dfsoft/module/combotablefield') }}?module=",
+		{ parent  :  "#module" , selected_value : "{{ (isset($subform['key']) ? $subform['key']: null ) }}"});
+		*/
+		<?php echo \App\Library\DfsoftHelpers::sjForm('fSubf'); ?>
+	});
+</script>
+@endsection

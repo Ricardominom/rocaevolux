@@ -1,0 +1,21 @@
+.dfs-loading-bar {
+    display: block;
+    position: absolute;
+}
+.dfs-loading-bar .bar {
+    width: 0%;
+    height: 3px;
+    border-radius: 3px;
+    background-color: rgb(28, 176, 196);
+    transition-timing-function: ease-in;
+    transition: width 2s;
+}
+.dfs-loading-bar .bar.loading{
+    width: 100%;
+}
+.dfs_dragdrop_cursor{
+    cursor: grab;
+}
+.dfs_dragdrop_container > *{
+    cursor: move;
+}
